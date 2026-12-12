@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Roboto", Arial, sans-serif;
+  --font-sans: "Roboto", Arial, sans-serif;
+  --font-mono: "Roboto", Arial, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: "Roboto", Arial, sans-serif;
+    font-weight: 400;
+    background-color: #ffffff;
+    color: #0f172a;
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2 {
+    font-family: "Roboto", Arial, sans-serif;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  h3,
+  h4 {
+    font-family: "Roboto", Arial, sans-serif;
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.bg-blueprint-grid {
+  background-image: radial-gradient(rgba(37, 99, 235, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Frosted liquid-glass card surfaces layered over the turning 3D PC */
+.kit-glass-card {
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 12px 32px -12px rgba(15, 23, 42, 0.14),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 2px rgba(15, 23, 42, 0.06);
+  transition:
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kit-glass-card:hover {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 18px 38px -12px rgba(37, 99, 235, 0.16),
+    inset 0 2px 3px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.kit-glass-hero {
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow:
+    0 24px 48px -16px rgba(15, 23, 42, 0.16),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 3px rgba(15, 23, 42, 0.07);
+}
+
+.kit-glass-blue {
+  background: rgba(2, 132, 199, 0.8);
+  border-top: 1px solid rgba(255, 255, 255, 0.36);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow:
+    0 20px 44px -18px rgba(2, 132, 199, 0.32),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.42);
+}
+
+html:not(.software-gl) .kit-glass-card,
+html:not(.software-gl) .kit-glass-hero,
+html:not(.software-gl) .kit-glass-blue {
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+}
+
+html.software-gl .kit-glass-card,
+html.software-gl .kit-glass-hero {
+  background: rgba(255, 255, 255, 0.84);
+}
+
+html.software-gl .kit-glass-blue {
+  background: rgba(2, 132, 199, 0.88);
+}
+
+/* Clean light scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}

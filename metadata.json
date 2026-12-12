@@ -1,0 +1,6 @@
+{
+  "name": "kit pc",
+  "description": "Custom PC component storefront and precision rig builder workbench.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
